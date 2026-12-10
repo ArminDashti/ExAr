@@ -1,25 +1,5 @@
 <template>
   <div class="space-y-5">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="page-title">Expenses</h1>
-        <p class="page-subtitle">What you spent, split between the two of you.</p>
-      </div>
-      <nav
-        class="inline-flex rounded-full border border-zinc-800 bg-zinc-800/70 p-1"
-        aria-label="Expenses"
-      >
-        <router-link
-          v-for="tab in tabs"
-          :key="tab.to"
-          :to="tab.to"
-          class="tab-link"
-          active-class="tab-link-active"
-        >
-          {{ tab.label }}
-        </router-link>
-      </nav>
-    </div>
     <router-view />
     <Teleport to="body">
       <div
@@ -59,11 +39,6 @@ import { useRoute, useRouter } from 'vue-router'
 
 const route = useRoute()
 const router = useRouter()
-
-const tabs = [
-  { to: '/expenses/list', label: 'List' },
-  { to: '/expenses/add', label: 'Add' },
-]
 
 const isAddModal = computed(() => route.name === 'expenses-add')
 
