@@ -65,28 +65,28 @@ onMounted(load)
 
     <div v-if="!loading && stats.by_month?.length" class="grid gap-3 sm:grid-cols-3">
       <div class="card p-5">
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">Total</p>
-        <p class="mt-1.5 text-xl font-semibold tabular-nums tracking-tight text-stone-950">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Total</p>
+        <p class="mt-1.5 text-xl font-semibold tabular-nums tracking-tight text-zinc-50">
           {{ formatMoney(totals.total) }}
         </p>
       </div>
       <div class="card p-5">
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">Armin</p>
-        <p class="mt-1.5 text-xl font-semibold tabular-nums tracking-tight text-stone-950">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Armin</p>
+        <p class="mt-1.5 text-xl font-semibold tabular-nums tracking-tight text-zinc-50">
           {{ formatMoney(totals.armin) }}
         </p>
       </div>
       <div class="card p-5">
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">Ramin</p>
-        <p class="mt-1.5 text-xl font-semibold tabular-nums tracking-tight text-stone-950">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Ramin</p>
+        <p class="mt-1.5 text-xl font-semibold tabular-nums tracking-tight text-zinc-50">
           {{ formatMoney(totals.ramin) }}
         </p>
       </div>
     </div>
 
     <div v-if="loading" class="space-y-3" aria-label="Loading stats">
-      <div class="h-24 animate-pulse rounded-2xl bg-stone-200/60" />
-      <div class="h-40 animate-pulse rounded-2xl bg-stone-200/60" />
+      <div class="h-24 animate-pulse rounded-2xl bg-zinc-800/60" />
+      <div class="h-40 animate-pulse rounded-2xl bg-zinc-800/60" />
     </div>
     <section v-else class="card overflow-hidden">
       <div class="overflow-x-auto">
@@ -101,15 +101,15 @@ onMounted(load)
               <th class="!text-right">Ramin share</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-stone-100">
+          <tbody class="divide-y divide-zinc-800">
             <tr v-if="!stats.by_month?.length">
               <td colspan="6" class="empty-state">No data in this range.</td>
             </tr>
             <tr v-for="row in stats.by_month" :key="row.month">
-              <td class="font-medium tabular-nums !text-stone-900">{{ row.month }}</td>
+              <td class="font-medium tabular-nums !text-zinc-50">{{ row.month }}</td>
               <td class="text-right tabular-nums">{{ formatMoney(row.armin) }}</td>
               <td class="text-right tabular-nums">{{ formatMoney(row.ramin) }}</td>
-              <td class="text-right font-semibold tabular-nums !text-stone-950">
+              <td class="text-right font-semibold tabular-nums !text-zinc-50">
                 {{ formatMoney(row.total) }}
               </td>
               <td class="text-right tabular-nums">{{ formatMoney(row.armin_share) }}</td>

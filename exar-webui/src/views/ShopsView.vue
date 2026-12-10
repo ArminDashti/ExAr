@@ -107,17 +107,17 @@ onMounted(load)
 
     <section class="card overflow-hidden">
       <div v-if="loading" class="space-y-3 px-5 py-5" aria-label="Loading shops">
-        <div v-for="i in 3" :key="i" class="h-10 animate-pulse rounded-xl bg-stone-100" />
+        <div v-for="i in 3" :key="i" class="h-10 animate-pulse rounded-xl bg-zinc-800" />
       </div>
       <div v-else-if="shops.length === 0" class="empty-state">
-        <p class="font-medium text-stone-600">No shops yet</p>
+        <p class="font-medium text-zinc-300">No shops yet</p>
         <p class="mt-1">Add a shop above and it will show up here.</p>
       </div>
-      <ul v-else class="divide-y divide-stone-100">
+      <ul v-else class="divide-y divide-zinc-800">
         <li
           v-for="shop in shops"
           :key="shop.id"
-          class="group flex flex-col gap-2.5 px-5 py-3.5 transition-colors hover:bg-stone-50 sm:flex-row sm:items-center"
+          class="group flex flex-col gap-2.5 px-5 py-3.5 transition-colors hover:bg-zinc-800/50 sm:flex-row sm:items-center"
         >
           <template v-if="editingId === shop.id">
             <input
@@ -136,12 +136,12 @@ onMounted(load)
           </template>
           <template v-else>
             <span
-              class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-stone-100 text-xs font-bold text-stone-500"
+              class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-zinc-800 text-xs font-bold text-zinc-400"
               aria-hidden="true"
             >
               {{ (shop.name || '?').trim().charAt(0).toUpperCase() }}
             </span>
-            <span class="flex-1 text-sm font-medium text-stone-800">{{ shop.name }}</span>
+            <span class="flex-1 text-sm font-medium text-zinc-200">{{ shop.name }}</span>
             <div
               class="flex gap-1.5 transition-opacity focus-within:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
             >

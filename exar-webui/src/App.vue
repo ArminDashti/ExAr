@@ -1,21 +1,21 @@
 <template>
-  <div class="flex min-h-screen flex-col bg-stone-100 text-stone-900 sm:flex-row">
+  <div class="flex min-h-screen flex-col bg-zinc-950 text-zinc-50 sm:flex-row">
     <aside
       v-if="showChrome"
-      class="border-b border-stone-200/80 bg-white px-4 py-3.5 sm:sticky sm:top-0 sm:flex sm:h-screen sm:w-64 sm:shrink-0 sm:flex-col sm:border-b-0 sm:border-r sm:px-5 sm:py-6"
+      class="border-b border-zinc-800 bg-zinc-900 px-4 py-3.5 sm:sticky sm:top-0 sm:flex sm:h-screen sm:w-64 sm:shrink-0 sm:flex-col sm:border-b-0 sm:border-r sm:px-5 sm:py-6"
     >
       <div class="flex items-center gap-3">
         <div
-          class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-stone-900 text-sm font-bold tracking-tight text-white shadow-sm"
+          class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-zinc-50 text-sm font-bold tracking-tight text-zinc-950 shadow-sm"
           aria-hidden="true"
         >
           E
         </div>
         <div class="min-w-0">
-          <h1 class="truncate text-[17px] font-semibold leading-tight tracking-tight text-stone-950">
+          <h1 class="truncate text-[17px] font-semibold leading-tight tracking-tight text-zinc-50">
             ExAR
           </h1>
-          <p class="hidden text-xs leading-tight text-stone-400 sm:block">Shared expenses</p>
+          <p class="hidden text-xs leading-tight text-zinc-500 sm:block">Shared expenses</p>
         </div>
         <button
           type="button"
@@ -68,16 +68,16 @@
         type="button"
         aria-label="Sign out"
         title="Sign out"
-        class="mt-4 hidden items-center gap-2.5 rounded-full px-2 py-1.5 text-left text-sm text-stone-500 transition hover:bg-stone-100 hover:text-stone-900 sm:mt-auto sm:flex"
+        class="mt-4 hidden items-center gap-2.5 rounded-full px-2 py-1.5 text-left text-sm text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-50 sm:mt-auto sm:flex"
         @click="onLogout"
       >
         <span
-          class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-stone-100 text-xs font-semibold text-stone-600"
+          class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-zinc-800 text-xs font-semibold text-zinc-300"
           aria-hidden="true"
         >
           {{ userInitial }}
         </span>
-        <span class="min-w-0 flex-1 truncate font-medium text-stone-700">{{ userLabel }}</span>
+        <span class="min-w-0 flex-1 truncate font-medium text-zinc-200">{{ userLabel }}</span>
         <svg
           class="h-[18px] w-[18px] shrink-0"
           viewBox="0 0 24 24"

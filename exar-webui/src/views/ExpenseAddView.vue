@@ -304,10 +304,10 @@ onMounted(async () => {
 
       <div>
         <div class="mb-2.5 flex items-center justify-between">
-          <span class="text-sm font-semibold text-stone-900">Items</span>
+          <span class="text-sm font-semibold text-zinc-50">Items</span>
           <button
             type="button"
-            class="inline-flex items-center gap-1 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-600 shadow-sm transition hover:border-stone-300 hover:text-stone-950"
+            class="inline-flex items-center gap-1 rounded-full border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-300 shadow-sm transition hover:border-zinc-600 hover:text-zinc-50"
             @click="addLineItem"
           >
             <svg
@@ -328,7 +328,7 @@ onMounted(async () => {
           <div
             v-for="(item, index) in form.items"
             :key="index"
-            class="grid items-start gap-2.5 rounded-2xl border border-stone-200/80 bg-stone-50 p-3.5 sm:grid-cols-12"
+            class="grid items-start gap-2.5 rounded-2xl border border-zinc-800 bg-zinc-800/40 p-3.5 sm:grid-cols-12"
           >
             <div class="relative sm:col-span-4">
               <span class="mini-label">Item</span>
@@ -406,13 +406,13 @@ onMounted(async () => {
             </div>
           </div>
         </div>
-        <p class="mt-3 text-right text-sm text-stone-500">
+        <p class="mt-3 text-right text-sm text-zinc-400">
           Total:
-          <span class="font-semibold tabular-nums text-stone-950">{{ formatMoney(lineTotal) }}</span>
+          <span class="font-semibold tabular-nums text-zinc-50">{{ formatMoney(lineTotal) }}</span>
         </p>
       </div>
 
-      <div class="flex flex-wrap gap-2.5 border-t border-stone-100 pt-5">
+      <div class="flex flex-wrap gap-2.5 border-t border-zinc-800 pt-5">
         <button type="submit" :disabled="saving || !sharesValid" class="btn-primary">
           {{ saving ? 'Saving…' : duplicateAcknowledged && duplicateWarning ? 'Save anyway' : 'Save expense' }}
         </button>

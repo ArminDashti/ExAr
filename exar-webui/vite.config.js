@@ -22,8 +22,8 @@ export default defineConfig({
         name: 'ExAR',
         short_name: 'ExAR',
         description: 'Shared expense tracker',
-        theme_color: '#f5f5f4',
-        background_color: '#f5f5f4',
+        theme_color: '#09090b',
+        background_color: '#09090b',
         display: 'standalone',
         start_url: basePath,
         icons: [

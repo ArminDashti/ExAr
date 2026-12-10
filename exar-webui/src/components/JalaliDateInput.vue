@@ -7,11 +7,11 @@
       class="flex w-full items-center justify-between gap-2 text-left"
       @click.stop="toggle"
     >
-      <span :class="modelValue ? 'text-stone-900' : 'text-stone-400'">
+      <span :class="modelValue ? 'text-zinc-50' : 'text-zinc-500'">
         {{ modelValue || 'YYYY/MM/DD' }}
       </span>
       <svg
-        class="h-4 w-4 shrink-0 text-stone-400"
+        class="h-4 w-4 shrink-0 text-zinc-500"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -37,32 +37,32 @@
 
     <div
       v-if="open"
-      class="modal-panel absolute z-30 mt-2 w-72 rounded-2xl border border-stone-200 bg-white p-3.5 shadow-lift"
+      class="modal-panel absolute z-30 mt-2 w-72 rounded-2xl border border-zinc-800 bg-zinc-900 p-3.5 shadow-lift"
       @click.stop
     >
       <div class="mb-2 flex items-center justify-between">
         <button
           type="button"
           aria-label="Previous month"
-          class="grid h-8 w-8 place-items-center rounded-full text-stone-500 transition hover:bg-stone-100 hover:text-stone-950"
+          class="grid h-8 w-8 place-items-center rounded-full text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-50"
           @click="prevMonth"
         >
           ‹
         </button>
-        <span class="text-sm font-semibold tabular-nums text-stone-900">
+        <span class="text-sm font-semibold tabular-nums text-zinc-50">
           {{ viewYear }}/{{ pad(viewMonth) }}
         </span>
         <button
           type="button"
           aria-label="Next month"
-          class="grid h-8 w-8 place-items-center rounded-full text-stone-500 transition hover:bg-stone-100 hover:text-stone-950"
+          class="grid h-8 w-8 place-items-center rounded-full text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-50"
           @click="nextMonth"
         >
           ›
         </button>
       </div>
       <div
-        class="mb-1 grid grid-cols-7 gap-1 py-1 text-center text-[10px] font-semibold uppercase tracking-wider text-stone-400"
+        class="mb-1 grid grid-cols-7 gap-1 py-1 text-center text-[10px] font-semibold uppercase tracking-wider text-zinc-500"
       >
         <span v-for="d in weekdays" :key="d">{{ d }}</span>
       </div>
@@ -79,8 +79,8 @@
           {{ cell.day || '' }}
         </button>
       </div>
-      <div class="mt-2.5 flex items-center justify-between border-t border-stone-100 pt-2.5">
-        <button type="button" class="btn-text !text-xs font-semibold text-stone-800" @click="pickToday">
+      <div class="mt-2.5 flex items-center justify-between border-t border-zinc-800 pt-2.5">
+        <button type="button" class="btn-text !text-xs font-semibold text-zinc-200" @click="pickToday">
           Today
         </button>
         <button type="button" class="btn-ghost !text-xs" @click="open = false">Close</button>
@@ -161,8 +161,8 @@ function cellClasses(cell) {
     selected.jy === viewYear.value &&
     selected.jm === viewMonth.value &&
     selected.jd === cell.day
-  if (isSelected) return 'bg-stone-900 font-semibold text-white hover:bg-stone-900'
-  return 'text-stone-600 hover:bg-stone-100 hover:text-stone-950'
+  if (isSelected) return 'bg-zinc-50 font-semibold text-zinc-950 hover:bg-zinc-50'
+  return 'text-zinc-300 hover:bg-zinc-800 hover:text-zinc-50'
 }
 
 function toggle() {

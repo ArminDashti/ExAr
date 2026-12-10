@@ -248,10 +248,10 @@ onMounted(loadData)
 <template>
   <div class="space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <p class="text-sm text-stone-500">
-        <span class="font-semibold text-stone-950">{{ expenses.length }}</span>
+      <p class="text-sm text-zinc-400">
+        <span class="font-semibold text-zinc-50">{{ expenses.length }}</span>
         {{ expenses.length === 1 ? 'record' : 'records' }} ·
-        <span class="font-semibold tabular-nums text-stone-950">{{ formatMoney(grandTotal) }}</span>
+        <span class="font-semibold tabular-nums text-zinc-50">{{ formatMoney(grandTotal) }}</span>
         total
       </p>
       <button class="btn-primary" @click="router.push('/expenses/add')">
@@ -279,8 +279,8 @@ onMounted(loadData)
     </div>
 
     <section class="card overflow-hidden">
-      <div class="flex flex-col gap-3 border-b border-stone-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <h2 class="text-sm font-semibold text-stone-900">All expenses</h2>
+      <div class="flex flex-col gap-3 border-b border-zinc-800 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <h2 class="text-sm font-semibold text-zinc-100">All expenses</h2>
         <div class="grid gap-2 sm:grid-cols-[170px_170px_170px]">
           <select
             v-model="filters.person_id"
@@ -297,10 +297,10 @@ onMounted(loadData)
       </div>
 
       <div v-if="loading" class="space-y-3 px-5 py-6" aria-label="Loading expenses">
-        <div v-for="i in 4" :key="i" class="h-11 animate-pulse rounded-xl bg-stone-100" />
+        <div v-for="i in 4" :key="i" class="h-11 animate-pulse rounded-xl bg-zinc-800" />
       </div>
       <div v-else-if="expenses.length === 0" class="empty-state">
-        <p class="font-medium text-stone-600">No expenses yet</p>
+        <p class="font-medium text-zinc-300">No expenses yet</p>
         <p class="mt-1">Add your first expense to start tracking.</p>
       </div>
       <div v-else class="overflow-x-auto">
@@ -317,10 +317,10 @@ onMounted(loadData)
               <th><span class="sr-only">Actions</span></th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-stone-100">
+          <tbody class="divide-y divide-zinc-800">
             <tr v-for="exp in expenses" :key="exp.id" class="group">
               <td colspan="8" v-if="editingId === exp.id" class="!px-4 !py-4 hover:bg-transparent">
-                <div class="space-y-4 rounded-2xl border border-stone-200 bg-stone-50 p-4">
+                <div class="space-y-4 rounded-2xl border border-zinc-700 bg-zinc-800/50 p-4">
                   <div class="grid gap-3 sm:grid-cols-3">
                     <label class="block text-sm">
                       <span class="field-label">Person</span>
@@ -426,36 +426,36 @@ onMounted(loadData)
                 <td class="whitespace-nowrap">
                   <span class="flex items-center gap-2.5">
                     <span
-                      class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-stone-100 text-[11px] font-semibold text-stone-600"
+                      class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-zinc-800 text-[11px] font-semibold text-zinc-300"
                       aria-hidden="true"
                     >
                       {{ (exp.person_name || '?').trim().charAt(0).toUpperCase() }}
                     </span>
-                    <span class="font-medium text-stone-800">{{ exp.person_name }}</span>
+                    <span class="font-medium text-zinc-200">{{ exp.person_name }}</span>
                   </span>
                 </td>
-                <td class="font-medium !text-stone-900">{{ exp.name }}</td>
+                <td class="font-medium !text-zinc-100">{{ exp.name }}</td>
                 <td>{{ exp.shop_name }}</td>
                 <td class="whitespace-nowrap tabular-nums">{{ toJalaliDisplay(exp.date) }}</td>
                 <td class="whitespace-nowrap">
                   <span class="tabular-nums">{{ Math.round(shareOf(exp, 1) * 100) }}%</span>
-                  <span class="mt-1.5 block h-1 w-14 overflow-hidden rounded-full bg-stone-100" aria-hidden="true">
+                  <span class="mt-1.5 block h-1 w-14 overflow-hidden rounded-full bg-zinc-800" aria-hidden="true">
                     <span
-                      class="block h-full rounded-full bg-stone-900"
+                      class="block h-full rounded-full bg-zinc-50"
                       :style="{ width: `${Math.round(shareOf(exp, 1) * 100)}%` }"
                     />
                   </span>
                 </td>
                 <td class="whitespace-nowrap">
                   <span class="tabular-nums">{{ Math.round(shareOf(exp, 2) * 100) }}%</span>
-                  <span class="mt-1.5 block h-1 w-14 overflow-hidden rounded-full bg-stone-100" aria-hidden="true">
+                  <span class="mt-1.5 block h-1 w-14 overflow-hidden rounded-full bg-zinc-800" aria-hidden="true">
                     <span
-                      class="block h-full rounded-full bg-stone-300"
+                      class="block h-full rounded-full bg-zinc-600"
                       :style="{ width: `${Math.round(shareOf(exp, 2) * 100)}%` }"
                     />
                   </span>
                 </td>
-                <td class="whitespace-nowrap text-right font-semibold tabular-nums !text-stone-950">
+                <td class="whitespace-nowrap text-right font-semibold tabular-nums !text-zinc-50">
                   {{ formatMoney(exp.amount) }}
                 </td>
                 <td class="whitespace-nowrap text-right">

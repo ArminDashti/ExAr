@@ -6,7 +6,7 @@
         <p class="page-subtitle">What you spent, split between the two of you.</p>
       </div>
       <nav
-        class="inline-flex rounded-full border border-stone-200/80 bg-stone-200/50 p-1"
+        class="inline-flex rounded-full border border-zinc-800 bg-zinc-800/70 p-1"
         aria-label="Expenses"
       >
         <router-link
@@ -24,17 +24,17 @@
     <Teleport to="body">
       <div
         v-if="isAddModal"
-        class="modal-backdrop fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-stone-950/30 p-4 backdrop-blur-[2px] sm:items-center"
+        class="modal-backdrop fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/60 p-4 backdrop-blur-[2px] sm:items-center"
         @click.self="closeModal"
       >
         <div
           role="dialog"
           aria-modal="true"
           aria-label="Add expense"
-          class="modal-panel w-full max-w-3xl rounded-3xl border border-stone-200/80 bg-white shadow-lift"
+          class="modal-panel w-full max-w-3xl rounded-3xl border border-zinc-800 bg-zinc-900 shadow-lift"
         >
-          <div class="flex items-center justify-between border-b border-stone-100 px-6 py-4">
-            <h2 class="text-base font-semibold tracking-tight text-stone-950">Add expense</h2>
+          <div class="flex items-center justify-between border-b border-zinc-800 px-6 py-4">
+            <h2 class="text-base font-semibold tracking-tight text-zinc-50">Add expense</h2>
             <button
               type="button"
               aria-label="Close"

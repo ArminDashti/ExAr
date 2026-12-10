@@ -2,19 +2,19 @@
   <div class="relative mx-auto flex min-h-[72vh] w-full max-w-sm flex-col justify-center">
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute -top-16 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-stone-300/30 blur-3xl"
+      class="pointer-events-none absolute -top-16 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-zinc-500/20 blur-3xl"
     />
     <div class="card relative rounded-3xl p-8 shadow-lift">
       <div
-        class="mx-auto grid h-11 w-11 place-items-center rounded-2xl bg-stone-900 text-base font-bold text-white shadow-sm"
+        class="mx-auto grid h-11 w-11 place-items-center rounded-2xl bg-zinc-50 text-base font-bold text-zinc-950 shadow-sm"
         aria-hidden="true"
       >
         E
       </div>
-      <h1 class="mt-5 text-center text-xl font-semibold tracking-tight text-stone-950">
+      <h1 class="mt-5 text-center text-xl font-semibold tracking-tight text-zinc-50">
         Welcome back
       </h1>
-      <p class="mt-1 text-center text-sm text-stone-500">Sign in to your ExAR account</p>
+      <p class="mt-1 text-center text-sm text-zinc-400">Sign in to your ExAR account</p>
 
       <form class="mt-7 space-y-4" @submit.prevent="submit">
         <label class="block">
