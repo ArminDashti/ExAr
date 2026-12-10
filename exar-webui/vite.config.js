@@ -19,8 +19,8 @@ export default defineConfig({
       injectRegister: false,
       includeAssets: ['favicon.svg', 'pwa-192x192.png', 'pwa-512x512.png'],
       manifest: {
-        name: 'Exar',
-        short_name: 'Exar',
+        name: 'ExAR',
+        short_name: 'ExAR',
         description: 'Shared expense tracker',
         theme_color: '#09090b',
         background_color: '#09090b',
