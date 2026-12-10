@@ -17,7 +17,11 @@ const routes = [
     redirect: '/expenses/list',
     children: [
       { path: 'list', name: 'expenses-list', component: ExpenseListView },
-      { path: 'add', name: 'expenses-add', component: ExpenseAddView },
+      {
+        path: 'add',
+        name: 'expenses-add',
+        components: { default: ExpenseListView, modal: ExpenseAddView },
+      },
     ],
   },
   { path: '/shops', name: 'shops', component: ShopsView },
@@ -28,8 +32,7 @@ const routes = [
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
-  linkActiveClass: 'text-sky-400',
-  linkExactActiveClass: 'text-sky-400',
+  // Active styling is owned by .nav-link-active / .tab-link-active on each link.
 })
 
 router.beforeEach((to) => {

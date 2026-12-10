@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { api } from '../api'
 import { jalaliToGregorian } from '../utils/dates'
 import { formatMoney } from '../utils/money'
@@ -12,6 +12,15 @@ const stats = ref({ by_month: [] })
 const filters = reactive({
   from_date: '',
   to_date: '',
+})
+
+const totals = computed(() => {
+  const rows = stats.value.by_month ?? []
+  return {
+    armin: rows.reduce((sum, r) => sum + r.armin, 0),
+    ramin: rows.reduce((sum, r) => sum + r.ramin, 0),
+    total: rows.reduce((sum, r) => sum + r.total, 0),
+  }
 })
 
 async function load() {
@@ -38,64 +47,77 @@ onMounted(load)
 </script>
 
 <template>
-  <div class="space-y-6">
-    <h2 class="text-lg font-semibold text-white">Stats</h2>
-
-    <div class="grid gap-2 rounded-xl border border-zinc-800 bg-zinc-950 p-5 sm:grid-cols-3">
-      <JalaliDateInput
-        v-model="filters.from_date"
-        label="From"
-        :input-class="'mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100'"
-      />
-      <JalaliDateInput
-        v-model="filters.to_date"
-        label="To"
-        :input-class="'mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100'"
-      />
-      <div class="flex items-end">
-        <button
-          class="w-full rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-500"
-          @click="load"
-        >
-          Apply
-        </button>
-      </div>
+  <div class="space-y-5">
+    <div>
+      <h1 class="page-title">Stats</h1>
+      <p class="page-subtitle">Monthly totals for Armin and Ramin.</p>
     </div>
 
-    <div
-      v-if="error"
-      class="rounded-lg border border-red-900 bg-red-950/50 px-4 py-3 text-sm text-red-300"
-    >
+    <div class="card grid items-end gap-3 p-4 sm:grid-cols-[1fr_1fr_auto]">
+      <JalaliDateInput v-model="filters.from_date" label="From" input-class="input" />
+      <JalaliDateInput v-model="filters.to_date" label="To" input-class="input" />
+      <button class="btn-primary w-full px-6 sm:w-auto" @click="load">Apply</button>
+    </div>
+
+    <div v-if="error" role="alert" class="alert-error">
       {{ error }}
     </div>
 
-    <div v-if="loading" class="py-12 text-center text-zinc-500">Loading…</div>
-    <section v-else class="overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-950">
-      <table class="min-w-full text-left text-sm">
-        <thead class="border-b border-zinc-800 text-xs uppercase text-zinc-500">
-          <tr>
-            <th class="px-4 py-3 font-medium">Month</th>
-            <th class="px-4 py-3 font-medium">Armin</th>
-            <th class="px-4 py-3 font-medium">Ramin</th>
-            <th class="px-4 py-3 font-medium">Total</th>
-            <th class="px-4 py-3 font-medium">Armin share</th>
-            <th class="px-4 py-3 font-medium">Ramin share</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-zinc-800">
-          <tr v-if="!stats.by_month?.length">
-            <td colspan="6" class="px-4 py-10 text-center text-zinc-500">No data in this range.</td>
-          </tr>
-          <tr v-for="row in stats.by_month" :key="row.month" class="text-zinc-200">
-            <td class="px-4 py-3 font-medium text-white">{{ row.month }}</td>
-            <td class="px-4 py-3">{{ formatMoney(row.armin) }}</td>
-            <td class="px-4 py-3">{{ formatMoney(row.ramin) }}</td>
-            <td class="px-4 py-3">{{ formatMoney(row.total) }}</td>
-            <td class="px-4 py-3">{{ formatMoney(row.armin_share) }}</td>
-            <td class="px-4 py-3">{{ formatMoney(row.ramin_share) }}</td>
-          </tr>
-        </tbody>
-      </table>
+    <div v-if="!loading && stats.by_month?.length" class="grid gap-3 sm:grid-cols-3">
+      <div class="card p-5">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">Total</p>
+        <p class="mt-1.5 text-xl font-semibold tabular-nums tracking-tight text-stone-950">
+          {{ formatMoney(totals.total) }}
+        </p>
+      </div>
+      <div class="card p-5">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">Armin</p>
+        <p class="mt-1.5 text-xl font-semibold tabular-nums tracking-tight text-stone-950">
+          {{ formatMoney(totals.armin) }}
+        </p>
+      </div>
+      <div class="card p-5">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">Ramin</p>
+        <p class="mt-1.5 text-xl font-semibold tabular-nums tracking-tight text-stone-950">
+          {{ formatMoney(totals.ramin) }}
+        </p>
+      </div>
+    </div>
+
+    <div v-if="loading" class="space-y-3" aria-label="Loading stats">
+      <div class="h-24 animate-pulse rounded-2xl bg-stone-200/60" />
+      <div class="h-40 animate-pulse rounded-2xl bg-stone-200/60" />
+    </div>
+    <section v-else class="card overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th class="!text-right">Armin</th>
+              <th class="!text-right">Ramin</th>
+              <th class="!text-right">Total</th>
+              <th class="!text-right">Armin share</th>
+              <th class="!text-right">Ramin share</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-100">
+            <tr v-if="!stats.by_month?.length">
+              <td colspan="6" class="empty-state">No data in this range.</td>
+            </tr>
+            <tr v-for="row in stats.by_month" :key="row.month">
+              <td class="font-medium tabular-nums !text-stone-900">{{ row.month }}</td>
+              <td class="text-right tabular-nums">{{ formatMoney(row.armin) }}</td>
+              <td class="text-right tabular-nums">{{ formatMoney(row.ramin) }}</td>
+              <td class="text-right font-semibold tabular-nums !text-stone-950">
+                {{ formatMoney(row.total) }}
+              </td>
+              <td class="text-right tabular-nums">{{ formatMoney(row.armin_share) }}</td>
+              <td class="text-right tabular-nums">{{ formatMoney(row.ramin_share) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
   </div>
 </template>

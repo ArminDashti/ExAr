@@ -1,38 +1,46 @@
 <template>
-  <div class="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center">
-    <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-6 shadow-xl">
-      <h2 class="text-xl font-semibold text-white">Sign in</h2>
-      <p class="mt-1 text-sm text-zinc-400">Use your exar username and password</p>
+  <div class="relative mx-auto flex min-h-[72vh] w-full max-w-sm flex-col justify-center">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-16 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-stone-300/30 blur-3xl"
+    />
+    <div class="card relative rounded-3xl p-8 shadow-lift">
+      <div
+        class="mx-auto grid h-11 w-11 place-items-center rounded-2xl bg-stone-900 text-base font-bold text-white shadow-sm"
+        aria-hidden="true"
+      >
+        E
+      </div>
+      <h1 class="mt-5 text-center text-xl font-semibold tracking-tight text-stone-950">
+        Welcome back
+      </h1>
+      <p class="mt-1 text-center text-sm text-stone-500">Sign in to your ExAR account</p>
 
-      <form class="mt-6 space-y-4" @submit.prevent="submit">
-        <label class="block text-sm text-zinc-300">
-          Username
+      <form class="mt-7 space-y-4" @submit.prevent="submit">
+        <label class="block">
+          <span class="field-label">Username</span>
           <input
             v-model.trim="username"
             autocomplete="username"
-            class="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 outline-none focus:border-sky-500"
+            class="input"
             required
           />
         </label>
 
-        <label class="block text-sm text-zinc-300">
-          Password
+        <label class="block">
+          <span class="field-label">Password</span>
           <input
             v-model="password"
             type="password"
             autocomplete="current-password"
-            class="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 outline-none focus:border-sky-500"
+            class="input"
             required
           />
         </label>
 
-        <p v-if="error" class="text-sm text-red-400">{{ error }}</p>
+        <p v-if="error" role="alert" class="alert-error">{{ error }}</p>
 
-        <button
-          type="submit"
-          class="w-full rounded-lg bg-sky-600 px-4 py-2 text-sm font-medium text-white hover:bg-sky-500 disabled:opacity-60"
-          :disabled="loading"
-        >
+        <button type="submit" class="btn-primary h-11 w-full !text-[15px]" :disabled="loading">
           {{ loading ? 'Signing in…' : 'Sign in' }}
         </button>
       </form>

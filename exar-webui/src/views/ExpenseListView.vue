@@ -1,11 +1,12 @@
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { api } from '../api'
 import { jalaliToGregorian, toJalaliDisplay } from '../utils/dates'
 import { formatMoney } from '../utils/money'
 import JalaliDateInput from '../components/JalaliDateInput.vue'
 
+const route = useRoute()
 const router = useRouter()
 const persons = ref([])
 const expenses = ref([])
@@ -234,117 +235,123 @@ async function deleteExpense(id) {
   }
 }
 
+watch(
+  () => route.name,
+  (name, prevName) => {
+    if (name === 'expenses-list' && prevName === 'expenses-add') loadData()
+  },
+)
+
 onMounted(loadData)
 </script>
 
 <template>
   <div class="space-y-4">
-    <div class="flex items-center justify-between">
-      <h2 class="text-lg font-semibold text-white">Expenses</h2>
-      <button
-        class="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-500"
-        @click="router.push('/expenses/add')"
-      >
-        + Add
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <p class="text-sm text-stone-500">
+        <span class="font-semibold text-stone-950">{{ expenses.length }}</span>
+        {{ expenses.length === 1 ? 'record' : 'records' }} ·
+        <span class="font-semibold tabular-nums text-stone-950">{{ formatMoney(grandTotal) }}</span>
+        total
+      </p>
+      <button class="btn-primary" @click="router.push('/expenses/add')">
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        Add expense
       </button>
     </div>
 
-    <div
-      v-if="error"
-      class="rounded-lg border border-red-900 bg-red-950/50 px-4 py-3 text-sm text-red-300"
-    >
+    <div v-if="error" role="alert" class="alert-error">
       {{ error }}
     </div>
 
-    <div
-      v-if="duplicateWarning"
-      class="rounded-lg border border-amber-800 bg-amber-950/50 px-4 py-3 text-sm text-amber-200"
-    >
+    <div v-if="duplicateWarning" role="alert" class="alert-warning">
       {{ duplicateWarning }}
     </div>
 
-    <section class="rounded-xl border border-zinc-800 bg-zinc-950 p-5">
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <p class="text-sm text-zinc-400">
-          {{ expenses.length }} records · {{ formatMoney(grandTotal) }} total
-        </p>
-        <div class="grid gap-2 sm:grid-cols-3">
+    <section class="card overflow-hidden">
+      <div class="flex flex-col gap-3 border-b border-stone-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <h2 class="text-sm font-semibold text-stone-900">All expenses</h2>
+        <div class="grid gap-2 sm:grid-cols-[170px_170px_170px]">
           <select
             v-model="filters.person_id"
-            class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100"
+            aria-label="Filter by person"
+            class="input !py-2"
             @change="loadData"
           >
             <option value="">All people</option>
             <option v-for="p in persons" :key="p.id" :value="p.id">{{ p.name }}</option>
           </select>
-          <JalaliDateInput
-            v-model="filters.from_date"
-            :input-class="'w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100'"
-            @change="loadData"
-          />
-          <JalaliDateInput
-            v-model="filters.to_date"
-            :input-class="'w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100'"
-            @change="loadData"
-          />
+          <JalaliDateInput v-model="filters.from_date" input-class="input !py-2" @change="loadData" />
+          <JalaliDateInput v-model="filters.to_date" input-class="input !py-2" @change="loadData" />
         </div>
       </div>
 
-      <div v-if="loading" class="py-12 text-center text-zinc-500">Loading…</div>
-      <div v-else-if="expenses.length === 0" class="py-12 text-center text-zinc-500">
-        No expenses yet.
+      <div v-if="loading" class="space-y-3 px-5 py-6" aria-label="Loading expenses">
+        <div v-for="i in 4" :key="i" class="h-11 animate-pulse rounded-xl bg-stone-100" />
       </div>
-      <div v-else class="mt-4 overflow-x-auto">
-        <table class="min-w-full divide-y divide-zinc-800 text-left text-sm">
-          <thead class="text-xs uppercase tracking-wide text-zinc-500">
+      <div v-else-if="expenses.length === 0" class="empty-state">
+        <p class="font-medium text-stone-600">No expenses yet</p>
+        <p class="mt-1">Add your first expense to start tracking.</p>
+      </div>
+      <div v-else class="overflow-x-auto">
+        <table class="data-table">
+          <thead>
             <tr>
-              <th class="px-3 py-2 font-medium">Person</th>
-              <th class="px-3 py-2 font-medium">Item</th>
-              <th class="px-3 py-2 font-medium">Shop</th>
-              <th class="px-3 py-2 font-medium">Date</th>
-              <th class="px-3 py-2 font-medium">Share (Armin)</th>
-              <th class="px-3 py-2 font-medium">Share (Ramin)</th>
-              <th class="px-3 py-2 font-medium">Amount</th>
-              <th class="px-3 py-2 font-medium"></th>
+              <th>Person</th>
+              <th>Item</th>
+              <th>Shop</th>
+              <th>Date</th>
+              <th>Armin share</th>
+              <th>Ramin share</th>
+              <th class="!text-right">Amount</th>
+              <th><span class="sr-only">Actions</span></th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-zinc-800">
-            <tr v-for="exp in expenses" :key="exp.id" class="align-top text-zinc-200">
-              <td colspan="8" v-if="editingId === exp.id" class="px-3 py-3">
-                <div class="space-y-3 rounded-lg border border-zinc-700 bg-zinc-900 p-4">
+          <tbody class="divide-y divide-stone-100">
+            <tr v-for="exp in expenses" :key="exp.id" class="group">
+              <td colspan="8" v-if="editingId === exp.id" class="!px-4 !py-4 hover:bg-transparent">
+                <div class="space-y-4 rounded-2xl border border-stone-200 bg-stone-50 p-4">
                   <div class="grid gap-3 sm:grid-cols-3">
                     <label class="block text-sm">
-                      <span class="text-zinc-400">Person</span>
-                      <select
-                        v-model="editForm.person_id"
-                        class="mt-1 w-full rounded border border-zinc-700 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100"
-                      >
+                      <span class="field-label">Person</span>
+                      <select v-model="editForm.person_id" class="input-compact">
                         <option v-for="p in persons" :key="p.id" :value="p.id">{{ p.name }}</option>
                       </select>
                     </label>
                     <JalaliDateInput
                       v-model="editForm.date"
                       label="Date"
+                      input-class="input-compact"
                       required
                       @update:model-value="clearDuplicateWarning"
                     />
                     <div class="relative block text-sm">
-                      <span class="text-zinc-400">Shop</span>
+                      <span class="field-label">Shop</span>
                       <input
                         v-model="editForm.shop_name"
                         type="text"
-                        class="mt-1 w-full rounded border border-zinc-700 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100"
+                        class="input-compact"
                         @input="onShopInput"
                         @blur="editForm.showShopSuggestions = false"
                       />
                       <ul
                         v-if="editForm.showShopSuggestions && editForm.shopSuggestions.length"
-                        class="absolute z-10 mt-1 max-h-40 w-full overflow-auto rounded border border-zinc-700 bg-zinc-950 shadow-lg"
+                        class="suggestions"
                       >
                         <li
                           v-for="s in editForm.shopSuggestions"
                           :key="s.id"
-                          class="cursor-pointer px-3 py-2 text-sm hover:bg-zinc-800"
+                          class="suggestion-item"
                           @mousedown.prevent="pickShop(s)"
                         >
                           {{ s.name }}
@@ -353,49 +360,56 @@ onMounted(loadData)
                     </div>
                   </div>
                   <div class="grid gap-2 sm:grid-cols-4">
-                    <input
-                      v-model="editForm.name"
-                      type="text"
-                      placeholder="Item"
-                      class="rounded border border-zinc-700 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100"
-                      @input="clearDuplicateWarning"
-                    />
-                    <input
-                      v-model="editForm.amount"
-                      type="text"
-                      inputmode="numeric"
-                      pattern="[0-9]*"
-                      placeholder="Amount"
-                      class="rounded border border-zinc-700 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100"
-                    />
-                    <input
-                      :value="editForm.armin_share"
-                      type="number"
-                      step="0.1"
-                      min="0"
-                      max="1"
-                      placeholder="Armin share"
-                      class="rounded border border-zinc-700 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100"
-                      @input="setEditShare('armin', $event.target.value)"
-                    />
-                    <input
-                      :value="editForm.ramin_share"
-                      type="number"
-                      step="0.1"
-                      min="0"
-                      max="1"
-                      placeholder="Ramin share"
-                      class="rounded border border-zinc-700 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100"
-                      @input="setEditShare('ramin', $event.target.value)"
-                    />
+                    <label class="block">
+                      <span class="mini-label">Item</span>
+                      <input
+                        v-model="editForm.name"
+                        type="text"
+                        placeholder="Item"
+                        class="input-compact"
+                        @input="clearDuplicateWarning"
+                      />
+                    </label>
+                    <label class="block">
+                      <span class="mini-label">Amount</span>
+                      <input
+                        v-model="editForm.amount"
+                        type="text"
+                        inputmode="numeric"
+                        pattern="[0-9]*"
+                        placeholder="Amount"
+                        class="input-compact"
+                      />
+                    </label>
+                    <label class="block">
+                      <span class="mini-label">Armin share</span>
+                      <input
+                        :value="editForm.armin_share"
+                        type="number"
+                        step="0.1"
+                        min="0"
+                        max="1"
+                        placeholder="0.5"
+                        class="input-compact"
+                        @input="setEditShare('armin', $event.target.value)"
+                      />
+                    </label>
+                    <label class="block">
+                      <span class="mini-label">Ramin share</span>
+                      <input
+                        :value="editForm.ramin_share"
+                        type="number"
+                        step="0.1"
+                        min="0"
+                        max="1"
+                        placeholder="0.5"
+                        class="input-compact"
+                        @input="setEditShare('ramin', $event.target.value)"
+                      />
+                    </label>
                   </div>
-                  <div class="flex gap-3">
-                    <button
-                      type="button"
-                      class="rounded-lg bg-sky-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-sky-500 disabled:opacity-60"
-                      :disabled="saving"
-                      @click="saveEdit"
-                    >
+                  <div class="flex gap-2">
+                    <button type="button" class="btn-primary h-9" :disabled="saving" @click="saveEdit">
                       {{
                         saving
                           ? 'Saving…'
@@ -404,36 +418,51 @@ onMounted(loadData)
                             : 'Save'
                       }}
                     </button>
-                    <button
-                      type="button"
-                      class="text-sm text-zinc-400 hover:text-zinc-200"
-                      @click="cancelEdit"
-                    >
-                      Cancel
-                    </button>
+                    <button type="button" class="btn-ghost" @click="cancelEdit">Cancel</button>
                   </div>
                 </div>
               </td>
               <template v-else>
-                <td class="whitespace-nowrap px-3 py-3">{{ exp.person_name }}</td>
-                <td class="px-3 py-3">{{ exp.name }}</td>
-                <td class="px-3 py-3">{{ exp.shop_name }}</td>
-                <td class="whitespace-nowrap px-3 py-3">{{ toJalaliDisplay(exp.date) }}</td>
-                <td class="whitespace-nowrap px-3 py-3">{{ shareOf(exp, 1) }}</td>
-                <td class="whitespace-nowrap px-3 py-3">{{ shareOf(exp, 2) }}</td>
-                <td class="whitespace-nowrap px-3 py-3 font-medium text-white">
+                <td class="whitespace-nowrap">
+                  <span class="flex items-center gap-2.5">
+                    <span
+                      class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-stone-100 text-[11px] font-semibold text-stone-600"
+                      aria-hidden="true"
+                    >
+                      {{ (exp.person_name || '?').trim().charAt(0).toUpperCase() }}
+                    </span>
+                    <span class="font-medium text-stone-800">{{ exp.person_name }}</span>
+                  </span>
+                </td>
+                <td class="font-medium !text-stone-900">{{ exp.name }}</td>
+                <td>{{ exp.shop_name }}</td>
+                <td class="whitespace-nowrap tabular-nums">{{ toJalaliDisplay(exp.date) }}</td>
+                <td class="whitespace-nowrap">
+                  <span class="tabular-nums">{{ Math.round(shareOf(exp, 1) * 100) }}%</span>
+                  <span class="mt-1.5 block h-1 w-14 overflow-hidden rounded-full bg-stone-100" aria-hidden="true">
+                    <span
+                      class="block h-full rounded-full bg-stone-900"
+                      :style="{ width: `${Math.round(shareOf(exp, 1) * 100)}%` }"
+                    />
+                  </span>
+                </td>
+                <td class="whitespace-nowrap">
+                  <span class="tabular-nums">{{ Math.round(shareOf(exp, 2) * 100) }}%</span>
+                  <span class="mt-1.5 block h-1 w-14 overflow-hidden rounded-full bg-stone-100" aria-hidden="true">
+                    <span
+                      class="block h-full rounded-full bg-stone-300"
+                      :style="{ width: `${Math.round(shareOf(exp, 2) * 100)}%` }"
+                    />
+                  </span>
+                </td>
+                <td class="whitespace-nowrap text-right font-semibold tabular-nums !text-stone-950">
                   {{ formatMoney(exp.amount) }}
                 </td>
-                <td class="whitespace-nowrap px-3 py-3 text-right">
-                  <button class="text-sky-400 hover:text-sky-300" @click="startEdit(exp)">
-                    Edit
-                  </button>
-                  <button
-                    class="ml-3 text-red-400 hover:text-red-300"
-                    @click="deleteExpense(exp.id)"
-                  >
-                    Delete
-                  </button>
+                <td class="whitespace-nowrap text-right">
+                  <span class="inline-flex transition-opacity focus-within:opacity-100 sm:opacity-0 sm:group-hover:opacity-100">
+                    <button class="btn-text" @click="startEdit(exp)">Edit</button>
+                    <button class="btn-danger-ghost" @click="deleteExpense(exp.id)">Delete</button>
+                  </span>
                 </td>
               </template>
             </tr>

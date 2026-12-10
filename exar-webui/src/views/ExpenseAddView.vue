@@ -251,58 +251,49 @@ onMounted(async () => {
 
 <template>
   <div class="space-y-4">
-    <h2 class="text-lg font-semibold text-white">Add expense</h2>
-
-    <div
-      v-if="error"
-      class="rounded-lg border border-red-900 bg-red-950/50 px-4 py-3 text-sm text-red-300"
-    >
+    <div v-if="error" role="alert" class="alert-error">
       {{ error }}
     </div>
 
-    <div
-      v-if="duplicateWarning"
-      class="rounded-lg border border-amber-800 bg-amber-950/50 px-4 py-3 text-sm text-amber-200"
-    >
+    <div v-if="duplicateWarning" role="alert" class="alert-warning">
       {{ duplicateWarning }}
     </div>
 
-    <form class="space-y-4 rounded-xl border border-zinc-800 bg-zinc-950 p-5" @submit.prevent="submitExpense">
+    <form class="space-y-5" @submit.prevent="submitExpense">
       <div class="grid gap-4 sm:grid-cols-3">
         <label class="block text-sm">
-          <span class="font-medium text-zinc-300">Paid by</span>
-          <select
-            v-model="form.person_id"
-            class="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100"
-            required
-          >
+          <span class="field-label">Paid by</span>
+          <select v-model="form.person_id" class="input" required>
             <option v-for="p in persons" :key="p.id" :value="p.id">{{ p.name }}</option>
           </select>
         </label>
 
-        <JalaliDateInput v-model="form.date" label="Date" required @update:model-value="clearDuplicateWarning" />
+        <JalaliDateInput
+          v-model="form.date"
+          label="Date"
+          input-class="input"
+          required
+          @update:model-value="clearDuplicateWarning"
+        />
 
         <div class="relative block text-sm">
-          <span class="font-medium text-zinc-300">Shop</span>
+          <span class="field-label">Shop</span>
           <input
             v-model="form.shop_name"
             type="text"
             placeholder="Search or create shop"
-            class="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 placeholder:text-zinc-500"
+            class="input"
             required
             autocomplete="off"
             @input="onShopInput"
             @focus="onShopInput"
             @blur="hideShopSuggestions"
           />
-          <ul
-            v-if="form.showShopSuggestions && form.shopSuggestions.length"
-            class="absolute z-10 mt-1 max-h-40 w-full overflow-auto rounded border border-zinc-700 bg-zinc-950 shadow-lg"
-          >
+          <ul v-if="form.showShopSuggestions && form.shopSuggestions.length" class="suggestions">
             <li
               v-for="s in form.shopSuggestions"
               :key="s.id"
-              class="cursor-pointer px-3 py-2 text-sm text-zinc-200 hover:bg-zinc-800"
+              class="suggestion-item"
               @mousedown.prevent="pickShop(s)"
             >
               {{ s.name }}
@@ -312,101 +303,127 @@ onMounted(async () => {
       </div>
 
       <div>
-        <div class="mb-2 flex items-center justify-between">
-          <span class="text-sm font-medium text-zinc-300">Items</span>
+        <div class="mb-2.5 flex items-center justify-between">
+          <span class="text-sm font-semibold text-stone-900">Items</span>
           <button
             type="button"
-            class="text-sm font-medium text-sky-400 hover:text-sky-300"
+            class="inline-flex items-center gap-1 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-600 shadow-sm transition hover:border-stone-300 hover:text-stone-950"
             @click="addLineItem"
           >
-            + Add item
+            <svg
+              class="h-3.5 w-3.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Add item
           </button>
         </div>
-        <div class="space-y-2">
+        <div class="space-y-2.5">
           <div
             v-for="(item, index) in form.items"
             :key="index"
-            class="grid gap-2 rounded-lg bg-zinc-900 p-3 sm:grid-cols-12"
+            class="grid items-start gap-2.5 rounded-2xl border border-stone-200/80 bg-stone-50 p-3.5 sm:grid-cols-12"
           >
             <div class="relative sm:col-span-4">
+              <span class="mini-label">Item</span>
               <input
                 v-model="item.name"
                 type="text"
-                placeholder="Item"
-                class="w-full rounded border border-zinc-700 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100 placeholder:text-zinc-500"
+                placeholder="Item name"
+                class="input-compact"
                 required
                 autocomplete="off"
                 @input="onItemNameInput(index)"
                 @focus="onItemNameInput(index)"
                 @blur="hideItemSuggestions(index)"
               />
-              <ul
-                v-if="item.showSuggestions && item.suggestions.length"
-                class="absolute z-10 mt-1 max-h-40 w-full overflow-auto rounded border border-zinc-700 bg-zinc-950 shadow-lg"
-              >
+              <ul v-if="item.showSuggestions && item.suggestions.length" class="suggestions">
                 <li
                   v-for="s in item.suggestions"
                   :key="s.id"
-                  class="cursor-pointer px-3 py-2 text-sm text-zinc-200 hover:bg-zinc-800"
+                  class="suggestion-item"
                   @mousedown.prevent="pickItemSuggestion(index, s.name)"
                 >
                   {{ s.name }}
                 </li>
               </ul>
             </div>
-            <input
-              v-model="item.amount"
-              type="text"
-              inputmode="numeric"
-              pattern="[0-9]*"
-              placeholder="Amount"
-              class="rounded border border-zinc-700 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100 sm:col-span-2"
-              required
-            />
-            <input
-              :value="item.armin_share"
-              type="number"
-              step="0.1"
-              min="0"
-              max="1"
-              placeholder="Armin share"
-              class="rounded border border-zinc-700 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100 sm:col-span-2"
-              required
-              @input="setShare(item, 'armin', $event.target.value)"
-            />
-            <input
-              :value="item.ramin_share"
-              type="number"
-              step="0.1"
-              min="0"
-              max="1"
-              placeholder="Ramin share"
-              class="rounded border border-zinc-700 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100 sm:col-span-2"
-              required
-              @input="setShare(item, 'ramin', $event.target.value)"
-            />
-            <button
-              type="button"
-              class="text-sm text-red-400 hover:text-red-300 sm:col-span-2"
-              :disabled="form.items.length === 1"
-              @click="removeLineItem(index)"
-            >
-              Remove
-            </button>
+            <label class="block sm:col-span-2">
+              <span class="mini-label">Amount</span>
+              <input
+                v-model="item.amount"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                placeholder="Amount"
+                class="input-compact"
+                required
+              />
+            </label>
+            <label class="block sm:col-span-2">
+              <span class="mini-label">Armin share</span>
+              <input
+                :value="item.armin_share"
+                type="number"
+                step="0.1"
+                min="0"
+                max="1"
+                placeholder="0.5"
+                class="input-compact"
+                required
+                @input="setShare(item, 'armin', $event.target.value)"
+              />
+            </label>
+            <label class="block sm:col-span-2">
+              <span class="mini-label">Ramin share</span>
+              <input
+                :value="item.ramin_share"
+                type="number"
+                step="0.1"
+                min="0"
+                max="1"
+                placeholder="0.5"
+                class="input-compact"
+                required
+                @input="setShare(item, 'ramin', $event.target.value)"
+              />
+            </label>
+            <div class="flex items-end sm:col-span-2 sm:h-full sm:pb-0.5">
+              <button
+                type="button"
+                class="btn-danger-ghost"
+                :disabled="form.items.length === 1"
+                @click="removeLineItem(index)"
+              >
+                Remove
+              </button>
+            </div>
           </div>
         </div>
-        <p class="mt-2 text-right text-sm text-zinc-400">
-          Total: <span class="font-semibold text-zinc-100">{{ formatMoney(lineTotal) }}</span>
+        <p class="mt-3 text-right text-sm text-stone-500">
+          Total:
+          <span class="font-semibold tabular-nums text-stone-950">{{ formatMoney(lineTotal) }}</span>
         </p>
       </div>
 
-      <button
-        type="submit"
-        :disabled="saving || !sharesValid"
-        class="w-full rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-500 disabled:opacity-60 sm:w-auto"
-      >
-        {{ saving ? 'Saving…' : duplicateAcknowledged && duplicateWarning ? 'Save anyway' : 'Save' }}
-      </button>
+      <div class="flex flex-wrap gap-2.5 border-t border-stone-100 pt-5">
+        <button type="submit" :disabled="saving || !sharesValid" class="btn-primary">
+          {{ saving ? 'Saving…' : duplicateAcknowledged && duplicateWarning ? 'Save anyway' : 'Save expense' }}
+        </button>
+        <button
+          type="button"
+          class="btn-secondary"
+          @click="router.push('/expenses/list')"
+        >
+          Cancel
+        </button>
+      </div>
     </form>
   </div>
 </template>

@@ -80,87 +80,74 @@ onMounted(load)
 </script>
 
 <template>
-  <div class="space-y-6">
-    <h2 class="text-lg font-semibold text-white">Items</h2>
-    <p class="text-sm text-zinc-400">
-      Catalog of item names used when adding expenses. Renaming an item updates it on all
-      expenses. Search starts after 3 characters.
-    </p>
+  <div class="space-y-5">
+    <div>
+      <h1 class="page-title">Items</h1>
+      <p class="page-subtitle">
+        Catalog of item names used when adding expenses. Renaming an item updates it on all
+        expenses. Search starts after 3 characters.
+      </p>
+    </div>
 
-    <div
-      v-if="error"
-      class="rounded-lg border border-red-900 bg-red-950/50 px-4 py-3 text-sm text-red-300"
-    >
+    <div v-if="error" role="alert" class="alert-error">
       {{ error }}
     </div>
 
-    <form
-      class="flex flex-col gap-3 rounded-xl border border-zinc-800 bg-zinc-950 p-5 sm:flex-row"
-      @submit.prevent="createItem"
-    >
+    <form class="card flex flex-col gap-2.5 p-3 sm:flex-row" @submit.prevent="createItem">
       <input
         v-model="newName"
         type="text"
         placeholder="New item name"
-        class="flex-1 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500"
+        class="input flex-1"
         required
       />
-      <button
-        type="submit"
-        :disabled="saving"
-        class="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-500 disabled:opacity-60"
-      >
+      <button type="submit" :disabled="saving" class="btn-primary shrink-0">
         {{ saving ? 'Adding…' : 'Add item' }}
       </button>
     </form>
 
-    <section class="rounded-xl border border-zinc-800 bg-zinc-950 p-5">
-      <div v-if="loading" class="py-8 text-center text-zinc-500">Loading…</div>
-      <div v-else-if="items.length === 0" class="py-8 text-center text-zinc-500">
-        No items yet.
+    <section class="card overflow-hidden">
+      <div v-if="loading" class="space-y-3 px-5 py-5" aria-label="Loading items">
+        <div v-for="i in 3" :key="i" class="h-10 animate-pulse rounded-xl bg-stone-100" />
       </div>
-      <ul v-else class="divide-y divide-zinc-800">
+      <div v-else-if="items.length === 0" class="empty-state">
+        <p class="font-medium text-stone-600">No items yet</p>
+        <p class="mt-1">Add an item above and it will show up here.</p>
+      </div>
+      <ul v-else class="divide-y divide-stone-100">
         <li
           v-for="item in items"
           :key="item.id"
-          class="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between"
+          class="group flex flex-col gap-2.5 px-5 py-3.5 transition-colors hover:bg-stone-50 sm:flex-row sm:items-center"
         >
           <template v-if="editingId === item.id">
             <input
               v-model="editingName"
               type="text"
-              class="flex-1 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-sm text-zinc-100"
+              class="input-compact flex-1"
               @keydown.enter.prevent="saveEdit(item.id)"
               @keydown.escape="cancelEdit"
             />
-            <div class="flex gap-3">
-              <button
-                class="text-sm text-sky-400 hover:text-sky-300"
-                :disabled="editSaving"
-                @click="saveEdit(item.id)"
-              >
+            <div class="flex gap-1.5">
+              <button class="btn-primary h-9" :disabled="editSaving" @click="saveEdit(item.id)">
                 {{ editSaving ? 'Saving…' : 'Save' }}
               </button>
-              <button class="text-sm text-zinc-400 hover:text-zinc-300" @click="cancelEdit">
-                Cancel
-              </button>
+              <button class="btn-ghost" @click="cancelEdit">Cancel</button>
             </div>
           </template>
           <template v-else>
-            <span class="text-sm text-zinc-100">{{ item.name }}</span>
-            <div class="flex gap-3">
-              <button
-                class="text-sm text-sky-400 hover:text-sky-300"
-                @click="startEdit(item)"
-              >
-                Edit
-              </button>
-              <button
-                class="text-sm text-red-400 hover:text-red-300"
-                @click="removeItem(item.id)"
-              >
-                Delete
-              </button>
+            <span
+              class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-stone-100 text-xs font-bold text-stone-500"
+              aria-hidden="true"
+            >
+              {{ (item.name || '?').trim().charAt(0).toUpperCase() }}
+            </span>
+            <span class="flex-1 text-sm font-medium text-stone-800">{{ item.name }}</span>
+            <div
+              class="flex gap-1.5 transition-opacity focus-within:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+            >
+              <button class="btn-text" @click="startEdit(item)">Edit</button>
+              <button class="btn-danger-ghost" @click="removeItem(item.id)">Delete</button>
             </div>
           </template>
         </li>

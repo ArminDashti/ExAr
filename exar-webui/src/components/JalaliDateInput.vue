@@ -1,21 +1,24 @@
 <template>
   <div ref="root" class="relative block text-sm">
-    <span v-if="label" class="font-medium text-zinc-300">{{ label }}</span>
+    <span v-if="label" class="field-label">{{ label }}</span>
     <button
       type="button"
-      :class="[inputClass, label ? 'mt-1' : '']"
-      class="flex w-full items-center justify-between text-left"
+      :class="[inputClass, label ? 'mt-0' : '']"
+      class="flex w-full items-center justify-between gap-2 text-left"
       @click.stop="toggle"
     >
-      <span :class="modelValue ? 'text-zinc-100' : 'text-zinc-500'">
+      <span :class="modelValue ? 'text-stone-900' : 'text-stone-400'">
         {{ modelValue || 'YYYY/MM/DD' }}
       </span>
       <svg
-        class="h-4 w-4 shrink-0 text-zinc-400"
+        class="h-4 w-4 shrink-0 text-stone-400"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        stroke-width="2"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
       >
         <rect x="3" y="4" width="18" height="18" rx="2" />
         <path d="M16 2v4M8 2v4M3 10h18" />
@@ -34,29 +37,33 @@
 
     <div
       v-if="open"
-      class="absolute z-20 mt-1 w-72 rounded-lg border border-zinc-700 bg-zinc-950 p-3 shadow-xl"
+      class="modal-panel absolute z-30 mt-2 w-72 rounded-2xl border border-stone-200 bg-white p-3.5 shadow-lift"
       @click.stop
     >
       <div class="mb-2 flex items-center justify-between">
         <button
           type="button"
-          class="rounded px-2 py-1 text-zinc-300 hover:bg-zinc-800"
+          aria-label="Previous month"
+          class="grid h-8 w-8 place-items-center rounded-full text-stone-500 transition hover:bg-stone-100 hover:text-stone-950"
           @click="prevMonth"
         >
           ‹
         </button>
-        <span class="text-sm font-medium text-zinc-100">
+        <span class="text-sm font-semibold tabular-nums text-stone-900">
           {{ viewYear }}/{{ pad(viewMonth) }}
         </span>
         <button
           type="button"
-          class="rounded px-2 py-1 text-zinc-300 hover:bg-zinc-800"
+          aria-label="Next month"
+          class="grid h-8 w-8 place-items-center rounded-full text-stone-500 transition hover:bg-stone-100 hover:text-stone-950"
           @click="nextMonth"
         >
           ›
         </button>
       </div>
-      <div class="mb-1 grid grid-cols-7 gap-1 text-center text-[10px] text-zinc-500">
+      <div
+        class="mb-1 grid grid-cols-7 gap-1 py-1 text-center text-[10px] font-semibold uppercase tracking-wider text-stone-400"
+      >
         <span v-for="d in weekdays" :key="d">{{ d }}</span>
       </div>
       <div class="grid grid-cols-7 gap-1">
@@ -64,7 +71,7 @@
           v-for="(cell, idx) in cells"
           :key="idx"
           type="button"
-          class="rounded py-1.5 text-xs"
+          class="flex h-8 items-center justify-center rounded-full text-xs tabular-nums transition"
           :class="cellClasses(cell)"
           :disabled="!cell.day"
           @click="selectDay(cell.day)"
@@ -72,13 +79,11 @@
           {{ cell.day || '' }}
         </button>
       </div>
-      <div class="mt-2 flex justify-between">
-        <button type="button" class="text-xs text-sky-400 hover:text-sky-300" @click="pickToday">
+      <div class="mt-2.5 flex items-center justify-between border-t border-stone-100 pt-2.5">
+        <button type="button" class="btn-text !text-xs font-semibold text-stone-800" @click="pickToday">
           Today
         </button>
-        <button type="button" class="text-xs text-zinc-500 hover:text-zinc-300" @click="open = false">
-          Close
-        </button>
+        <button type="button" class="btn-ghost !text-xs" @click="open = false">Close</button>
       </div>
     </div>
   </div>
@@ -95,8 +100,7 @@ const props = defineProps({
   required: { type: Boolean, default: false },
   inputClass: {
     type: String,
-    default:
-      'w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100',
+    default: 'input',
   },
 })
 
@@ -157,8 +161,8 @@ function cellClasses(cell) {
     selected.jy === viewYear.value &&
     selected.jm === viewMonth.value &&
     selected.jd === cell.day
-  if (isSelected) return 'bg-sky-600 font-semibold text-white'
-  return 'text-zinc-200 hover:bg-zinc-800'
+  if (isSelected) return 'bg-stone-900 font-semibold text-white hover:bg-stone-900'
+  return 'text-stone-600 hover:bg-stone-100 hover:text-stone-950'
 }
 
 function toggle() {

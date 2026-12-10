@@ -3,14 +3,22 @@ export default {
   content: ['./index.html', './src/**/*.{vue,js}'],
   theme: {
     extend: {
-      colors: {
-        brand: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-        },
+      fontFamily: {
+        sans: [
+          'Inter',
+          'ui-sans-system',
+          'system-ui',
+          '-apple-system',
+          '"Segoe UI"',
+          'Roboto',
+          '"Helvetica Neue"',
+          'Arial',
+          'sans-serif',
+        ],
+      },
+      boxShadow: {
+        soft: '0 1px 2px rgb(28 25 23 / 0.04), 0 8px 24px -12px rgb(28 25 23 / 0.10)',
+        lift: '0 4px 8px rgb(28 25 23 / 0.06), 0 24px 48px -16px rgb(28 25 23 / 0.18)',
       },
     },
   },
