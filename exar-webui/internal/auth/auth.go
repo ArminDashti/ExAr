@@ -10,8 +10,8 @@ import (
 const jwtSecret = "exar-backend-jwt-secret-change-in-production"
 
 var users = map[string]user{
-	"armin": {password: "dopadopa123", personID: 1},
-	"ramin": {password: "noshabe", personID: 2},
+	"armin": {password: "armin@exar.local", personID: 1},
+	"ramin": {password: "ramin@exar.local", personID: 2},
 }
 
 type user struct {

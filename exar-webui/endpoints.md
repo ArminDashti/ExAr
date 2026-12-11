@@ -12,8 +12,8 @@ REST API reference for the Daily Expenses backend. All routes are prefixed with 
 
 | Username | Password | Person ID |
 |----------|----------|-----------|
-| `armin` | `dopadopa123` | 1 |
-| `ramin` | `noshabe` | 2 |
+| `armin` | `armin@exar.local` | 1 |
+| `ramin` | `ramin@exar.local` | 2 |
 
 Dates in the API and database are Gregorian `YYYY-MM-DD`. The web UI displays Jalali dates.
 

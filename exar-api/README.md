@@ -71,7 +71,7 @@ Send `Authorization: Bearer <token>` on all endpoints except login.
 ### Login example
 
 ```json
-{ "username": "armin", "password": "dopadopa123" }
+{ "username": "armin", "password": "armin@exar.local" }
 ```
 
 ### Create item example

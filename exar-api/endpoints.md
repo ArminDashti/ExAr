@@ -25,8 +25,8 @@ Hardcoded users:
 
 | Username | Password | Person ID |
 |----------|----------|-----------|
-| `armin` | `dopadopa123` | 1 |
-| `ramin` | `noshabe` | 2 |
+| `armin` | `armin@exar.local` | 1 |
+| `ramin` | `ramin@exar.local` | 2 |
 
 ## Query parameters
 

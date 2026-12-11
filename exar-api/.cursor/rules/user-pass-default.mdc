@@ -10,7 +10,7 @@ For every **api** / **webui** app that has login (seed, migrate, bootstrap, demo
 | Field | Value |
 |-------|-------|
 | Username | `armin` |
-| Password | `dopadopa123` |
+| Password | `armin@exar.local` |
 
 ## Requirements
 
